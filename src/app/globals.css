@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --color-bg: #0E0E0E;
+  --color-text: #F4F4F2;
+  --color-accent: #FF4D00;
+  --color-neutral: #1C1C1C;
+  --color-muted: #8A8A8A;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600&display=swap');
+
+body {
+  font-family: var(--font-manrope);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-syne);
+}
