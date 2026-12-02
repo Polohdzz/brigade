@@ -1,6 +1,14 @@
 "use client";
 
 export default function Paywall() {
+  const handleCheckout = async () => {
+    const res = await fetch("/api/checkout", { method: "POST" });
+    const data = await res.json();
+    if (data.url) {
+      window.location.href = data.url;
+    }
+  };
+
   return (
     <main className="min-h-screen px-4 py-8 max-w-md mx-auto">
       <h1 className="text-3xl font-bold mb-2">Voilà ton plan, prêt.</h1>
@@ -27,7 +35,10 @@ export default function Paywall() {
 
       <p className="text-xs text-center mb-4">Sans engagement, résiliable à tout moment</p>
 
-      <button className="w-full bg-[#FF4D00] text-black font-semibold py-4 rounded-lg text-lg mb-8">
+      <button
+        onClick={handleCheckout}
+        className="w-full bg-[#FF4D00] text-black font-semibold py-4 rounded-lg text-lg mb-8"
+      >
         Payer 59€ / mois
       </button>
 
